@@ -1,5 +1,7 @@
-// Regression test for https://github.com/meilisearch/charabia/issues/370: every normalizer used
-// by the default pipeline must be reachable through the public `charabia::normalizer` module.
+// Regression test for https://github.com/meilisearch/charabia/issues/370: the normalizers below
+// must be reachable from the public `charabia::normalizer` module. Each test runs a single token
+// through the exported normalizer; this is not meant to cover the full normalization behavior of
+// the pipeline. Feature-gated normalizers are only tested when their feature is enabled.
 
 use std::borrow::Cow;
 
@@ -10,7 +12,9 @@ use charabia::normalizer::SwedishRecompositionNormalizer;
 use charabia::normalizer::{
     NonspacingMarkNormalizer, Normalizer, NormalizerOption, QuoteNormalizer,
 };
-use charabia::{Language, Script, Token};
+#[cfg(feature = "swedish-recomposition")]
+use charabia::Language;
+use charabia::{Script, Token};
 
 fn token<'o>(lemma: &'o str, script: Script) -> Token<'o> {
     Token { lemma: Cow::Borrowed(lemma), script, ..Default::default() }
