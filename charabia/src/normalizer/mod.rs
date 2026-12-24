@@ -9,15 +9,15 @@ pub use self::classify::{Classifier, ClassifierOption};
 pub use self::compatibility_decomposition::CompatibilityDecompositionNormalizer;
 pub use self::control_char::ControlCharNormalizer;
 #[cfg(feature = "greek")]
-use self::greek::GreekNormalizer;
+pub use self::greek::GreekNormalizer;
 #[cfg(feature = "japanese-transliteration")]
 pub use self::japanese::JapaneseNormalizer;
 pub use self::lowercase::LowercaseNormalizer;
-use self::nonspacing_mark::NonspacingMarkNormalizer;
+pub use self::nonspacing_mark::NonspacingMarkNormalizer;
 pub use self::persian::PersianNormalizer;
-use self::quote::QuoteNormalizer;
+pub use self::quote::QuoteNormalizer;
 #[cfg(feature = "swedish-recomposition")]
-use self::swedish_recomposition::SwedishRecompositionNormalizer;
+pub use self::swedish_recomposition::SwedishRecompositionNormalizer;
 #[cfg(feature = "turkish")]
 pub use self::turkish::TurkishNormalizer;
 #[cfg(feature = "vietnamese")]
