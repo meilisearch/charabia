@@ -30,6 +30,20 @@ fn normalize_arabic_char(c: char) -> Option<CharOrStr> {
         'أ' | 'إ' | 'آ' | 'ٱ' => Some('ا'.into()), // All Alef variants to Alef
         'ى' => Some('ي'.into()),
         'ة' => Some('ه'.into()),
+        // Arabic digits to ASCII digits
+        '٠' => Some('0'.into()),
+        '١' => Some('1'.into()),
+        '٢' => Some('2'.into()),
+        '٣' => Some('3'.into()),
+        '٤' => Some('4'.into()),
+        '٥' => Some('5'.into()),
+        '٦' => Some('6'.into()),
+        '٧' => Some('7'.into()),
+        '٨' => Some('8'.into()),
+        '٩' => Some('9'.into()),
+        // Normalize Persian/Arabic punctuation to ASCII
+        '؟' => Some('?'.into()), // Arabic question mark to ASCII question mark
+        '،' => Some(','.into()), // Arabic comma to ASCII comma
         _ => Some(c.into()),
     }
 }
