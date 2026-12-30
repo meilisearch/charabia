@@ -3,6 +3,7 @@ use std::sync::LazyLock;
 
 pub use self::ae_oe_normalizer::AeOeNormalizer;
 pub use self::arabic::ArabicNormalizer;
+pub use self::arabic::ArabicNonLossyNormalizer;
 #[cfg(feature = "chinese-normalization")]
 pub use self::chinese::ChineseNormalizer;
 pub use self::classify::{Classifier, ClassifierOption};
@@ -57,6 +58,7 @@ pub static NORMALIZERS: LazyLock<Vec<Box<dyn Normalizer>>> = LazyLock::new(|| {
         Box::new(ControlCharNormalizer),
         Box::new(Classifier),
         Box::new(PersianNormalizer),
+        Box::new(ArabicNonLossyNormalizer),
     ]
 });
 
