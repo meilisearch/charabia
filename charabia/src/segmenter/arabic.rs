@@ -33,7 +33,7 @@ mod test {
     use crate::segmenter::test::test_segmenter;
 
     // Original version of the text.
-    const TEXT: &str = "السلام عليكم، كيف حالكم؟ (أتمنى أن تكونوا بأفضل ٱلأحوال) 123 456";
+    const TEXT: &str = "السلام عليكم، كيف حالكم؟ (أتمنى أن تكونوا بأفضل ٱلأحوال) 123 456 ٧٨٩";
 
     // Segmented version of the text.
     const SEGMENTED: &[&str] = &[
@@ -64,6 +64,8 @@ mod test {
         "123",
         " ",
         "456",
+        " ",
+        "٧٨٩",
     ];
 
     // Segmented and normalized version of the text.
@@ -72,12 +74,12 @@ mod test {
         "سلام",
         " ",
         "عليكم",
-        "،",
+        ",",
         " ",
         "كيف",
         " ",
         "حالكم",
-        "؟",
+        "?",
         " ",
         "(",
         "اتمني",
@@ -95,6 +97,8 @@ mod test {
         "123",
         " ",
         "456",
+        " ",
+        "789",
     ];
 
     // Macro that run several tests on the Segmenter.

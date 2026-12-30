@@ -16,11 +16,13 @@ pub struct ArabicNormalizer;
 impl CharNormalizer for ArabicNormalizer {
     // Creates the normalized version of the provided char.
     fn normalize_char(&self, c: char) -> Option<CharOrStr> {
-        normalize_arabic_char(c)
+        normalize_arabic_char(normalize_arabic_char_non_lossy(c)?)
     }
 
     fn should_normalize(&self, token: &Token) -> bool {
-        token.script == Script::Arabic && token.lemma.chars().any(is_shoud_normalize)
+        token.script == Script::Arabic
+            && (token.lemma.chars().any(is_shoud_normalize)
+                || token.lemma.chars().any(is_shoud_normalize_non_lossy))
     }
 }
 
@@ -36,6 +38,48 @@ fn normalize_arabic_char(c: char) -> Option<CharOrStr> {
 
 fn is_shoud_normalize(c: char) -> bool {
     matches!(c, 'ـ' | 'أ' | 'إ' | 'آ' | 'ٱ' | 'ى' | 'ة')
+}
+
+pub struct ArabicNonLossyNormalizer;
+
+// All normalizers only need to implement the method `normalize_char` and the method `should_normalize` of the `CharNormalizer` trait.
+impl CharNormalizer for ArabicNonLossyNormalizer {
+    // Creates the normalized version of the provided char.
+    fn normalize_char(&self, c: char) -> Option<CharOrStr> {
+        Some(CharOrStr::Char(normalize_arabic_char_non_lossy(c)?))
+    }
+
+    fn should_normalize(&self, token: &Token) -> bool {
+        token.script == Script::Arabic && token.lemma.chars().any(is_shoud_normalize_non_lossy)
+    }
+}
+
+fn normalize_arabic_char_non_lossy(c: char) -> Option<char> {
+    match c {
+        // Arabic digits to ASCII digits
+        '٠' => Some('0'.into()),
+        '١' => Some('1'.into()),
+        '٢' => Some('2'.into()),
+        '٣' => Some('3'.into()),
+        '٤' => Some('4'.into()),
+        '٥' => Some('5'.into()),
+        '٦' => Some('6'.into()),
+        '٧' => Some('7'.into()),
+        '٨' => Some('8'.into()),
+        '٩' => Some('9'.into()),
+        // Normalize Persian/Arabic punctuation to ASCII
+        '؟' => Some('?'.into()), // Arabic question mark to ASCII question mark
+        '،' => Some(','.into()), // Arabic comma to ASCII comma
+        _ => Some(c.into()),
+    }
+}
+
+fn is_shoud_normalize_non_lossy(c: char) -> bool {
+    matches!(
+        c,
+        '٠'..='٩'|  // Persian digits
+            '،' | '؟' // Persian/Arabic punctuation
+    )
 }
 
 #[cfg(test)]
